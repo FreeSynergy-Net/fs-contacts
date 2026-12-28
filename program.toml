@@ -1,0 +1,18 @@
+format = "fs-program/1"
+
+[program]
+name = "people"
+version = "0.1.0"
+title = "people-title"
+icon = "avatar-default"
+
+# The module people (contract people 0.1.0, kind person, object Person: the contact records of persons and AI actors on the core object host).
+# The program lands after that module is tagged. Until then nothing here is installable: the released path (fs-people 0.0.20 with the module person 0.9.1) is the old one.
+[[module]]
+name = "people"
+requires = ">=0.1.0, <0.2.0"
+
+[[frontend]]
+name = "people-list"
+description = "forms/PE-F1-people.toml"
+start = true

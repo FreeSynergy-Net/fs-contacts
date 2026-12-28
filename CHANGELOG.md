@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### English
+- The program is a description of the new shape: `program.toml` (module `people` 0.1.x), one read-only forms description (list and one person), texts en and de. Removed: `scaffold.toml` (it said the person belongs to this program, but the module owns it), the old fill of the manager template for the module `person`, the cards view copy. Not run here beyond a TOML read; the module `people` is not tagged yet. Written with AI help (Claude Sonnet 5.5).
+
 ## 0.0.20
 
 ### English
