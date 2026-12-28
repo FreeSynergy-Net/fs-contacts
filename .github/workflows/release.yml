@@ -1,5 +1,4 @@
-# Release of the data package fs-people on a version tag (fs-tool-release caller, pinned): ONE noarch RPM `fs-people` (kind data, built from scaffold.toml).
-# No binary, no Cargo package: the program is data (forms/, styles/) plus the modules named in scaffold.toml.
+# Release caller of fs-people (fs-tool-release, pinned). NO RELEASE RUNS from this repo until the release reads `program.toml`: this caller still names the old shape (ONE noarch RPM built from a scaffold.toml that is gone), so a tag would fail or ship the old shape (see CHECKLIST.md).
 name: release
 on:
   push: { tags: ["v*"] }
