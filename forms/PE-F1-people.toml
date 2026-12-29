@@ -47,14 +47,14 @@ frame = "workbench"
 navigation = "list-detail"
 
 [[page.place]]
-elem = "block:list/main"
-at = "main"
+elem = "block:list/side"
+at = "side"
 block = "grid"
 source = 1
 
 [[page.place]]
-elem = "block:list/detail"
-at = "detail"
+elem = "block:list/main"
+at = "main"
 block = "detail"
 source = 2
 
