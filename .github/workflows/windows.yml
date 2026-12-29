@@ -46,6 +46,6 @@ jobs:
   windows:
     needs: kind
     if: needs.kind.outputs.code == 'true'
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@d2a5b2da4ef1407f50a69c8b9d01cd9822c24640
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/_windows-check.yml@2ba41cd24c2052343d08c74aef7420e4d8b52b5b
     with:
       cache: ${{ github.event_name != 'workflow_dispatch' || inputs.cache }}
