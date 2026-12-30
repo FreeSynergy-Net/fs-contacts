@@ -1,4 +1,5 @@
-# Release caller of fs-people (fs-tool-release, pinned). NO RELEASE RUNS from this repo until the release reads `program.toml`: this caller still names the old shape (ONE noarch RPM built from a scaffold.toml that is gone), so a tag would fail or ship the old shape (see CHECKLIST.md).
+# Release of the data package fs-people on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-people` (kind data, built from scaffold.toml).
+# No binary, no Cargo package: the program is data (forms/) plus the module named in scaffold.toml, which installs the command.
 name: release
 on:
   push: { tags: ["v*"] }
@@ -10,7 +11,7 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d2a5b2da4ef1407f50a69c8b9d01cd9822c24640
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@69cdaed43570219cc5568b658d736b3ccc0ce3e8
     with:
       kind: data
       name: fs-people

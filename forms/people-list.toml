@@ -1,0 +1,127 @@
+# forms description of the frontend "people-list": the people of the module person as a list and one person.
+# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# Source = module person 0.9.1 (contract person 0.0.5, generated catalog/commands.json of the tag). Forms (served by the module): rows@1.1.0 (type Profile: label, state, organizations, titles, emails, phones), single-record@1.3.0 (type Profile; scope = the chosen person, the host word {selected-list}).
+# Commands are the keys of its command set: me.create (the first person, human only), person.profile.create, person.update, person.delete (human only, asks first).
+schema = 4
+kind = "frontend"
+id = "people-list"
+extends = "net.freesynergy.People"
+exec = "fs-forms-run"
+title = "people-list-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "person@>=0.0.5, <0.1.0"
+
+# Source 1 = the people (form rows@1.1.0, type Profile).
+[[source]]
+elem = "source:1"
+n = 1
+contract = "person@>=0.0.5, <0.1.0"
+type = "Profile"
+
+# Source 2 = the chosen person (form single-record@1.3.0, type Profile).
+[[source]]
+elem = "source:2"
+n = 2
+contract = "person@>=0.0.5, <0.1.0"
+type = "Profile"
+scope = "{selected-list}"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-people"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+label = "menu-me-create"
+source = 1
+command = "me.create"
+
+[[menu.entries]]
+elem = "menu:1.1"
+kind = "command"
+label = "menu-new-contact"
+source = 1
+command = "person.profile.create"
+key = "ctrl+n"
+
+[[menu.entries]]
+elem = "menu:1.2"
+kind = "command"
+label = "menu-change"
+source = 2
+command = "person.update"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:1.3"
+kind = "command"
+label = "menu-delete"
+source = 2
+command = "person.delete"
+on = "selected"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+# ---- page 1: the people in the side, the chosen person in the main place
+[[page]]
+elem = "page:list"
+page = "list"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:list/side"
+at = "side"
+block = "list"
+source = 1
+title = "tab-people"
+
+[[page.place.bind]]
+elem = "binding:list/side/title/0"
+slot = "title"
+nth = 0
+field = "label"
+role = "display"
+
+[[page.place.bind]]
+elem = "binding:list/side/column/1"
+slot = "column"
+nth = 1
+field = "organizations"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:list/side/column/2"
+slot = "column"
+nth = 2
+field = "emails"
+role = "compact"
+
+[[page.place]]
+elem = "block:list/main"
+at = "main"
+block = "detail-page"
+source = 2
+title = "tab-person"
+
+[[page.place]]
+elem = "block:list/empty"
+at = "empty"
+block = "empty-state"
+title = "people-empty-title"
+text = "people-empty-text"
+
+[[view]]
+elem = "view:list"
+view = "list"

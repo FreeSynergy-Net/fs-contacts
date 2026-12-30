@@ -1,6 +1,11 @@
-# Worte des Programms people (Unicode MessageFormat 2). Quelle der Wahrheit; `fs-release pack-texts` packt sie. Programmworte und die Worte von forms/PE-F1-people.toml. Symbolnamen: avatar-default.
-people-title = FreeSynergy Personen
-people-description = Die Personen dieser Installation: Liste und eine Person.
-people-list-title = FreeSynergy Personen: Liste
+# Wörter des Programms People (Unicode MessageFormat 2), ein Eintrag je Schlüssel aus forms/. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+people-list-title = FreeSynergy Personen
+menu-people = Personen
+menu-me-create = Das bin ich
+menu-new-contact = Neuer Kontakt
+menu-change = Person ändern
+menu-delete = Person löschen
+tab-people = Personen
+tab-person = Person
 people-empty-title = Noch keine Personen
-people-empty-text = Die erste Person erscheint nach dem Schritt "Das bist du" des Moduls people.
+people-empty-text = Lege über das Menü Personen deine eigene Person an, sie erscheint hier.

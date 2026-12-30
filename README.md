@@ -1,10 +1,10 @@
 # fs-people
 
-The people program: the people of this installation as a list and one person (the module `people`, contract people 0.1.0, object Person). It has no code of its own: only a manifest (`program.toml`), the forms description (`forms/PE-F1-people.toml`), texts (`texts/`, en and de) and icon names. The sample data is the module's (`samples.toml` of the module), one source.
+The people program: the people of this installation as a list and one person (the released module `person` 0.9.1, contract person 0.0.5, kinds Person and Profile). It has no code of its own: only a blueprint (`scaffold.toml`, schema 2), the forms description (`forms/people-list.toml`), texts (`texts/`, en and de), icon names and the generated packaging files. The sample data is the module's, one source.
 
 ## Status
 
-First description of the new shape, read only (list and one person). It lands after the module `people` is tagged (`fs-module-person` branches `unreviewed/people-a-*`, slices A to E of the move). Until then the released path stays the old one: fs-people 0.0.20 with the module `person` 0.9.1. Open items: CHECKLIST.md.
+A data package over the released module `person` 0.9.1: list, one person, make your own person (`me.create`, human only), add a contact, change, delete (human only). It starts as `fs-people`, a link to the starter. Open items: CHECKLIST.md.
 
 ## Part of FreeSynergy
 
