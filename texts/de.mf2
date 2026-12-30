@@ -1,11 +1,11 @@
-# Wörter des Programms People (Unicode MessageFormat 2), ein Eintrag je Schlüssel aus forms/. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
-people-list-title = FreeSynergy Personen
-menu-people = Personen
+# Wörter des Programms Contacts (Unicode MessageFormat 2), ein Eintrag je Schlüssel aus forms/. Quelle der Wahrheit; `fs-release pack-texts` packt sie.
+contacts-list-title = FreeSynergy Kontakte
+menu-contacts = Kontakte
 menu-me-create = Das bin ich
 menu-new-contact = Neuer Kontakt
 menu-change = Person ändern
 menu-delete = Person löschen
-tab-people = Personen
+tab-contacts = Kontakte
 tab-person = Person
-people-empty-title = Noch keine Personen
-people-empty-text = Lege über das Menü Personen deine eigene Person an, sie erscheint hier.
+contacts-empty-title = Noch keine Kontakte
+contacts-empty-text = Lege über das Menü Kontakte deine eigene Person an, sie erscheint hier.

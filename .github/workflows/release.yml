@@ -1,4 +1,4 @@
-# Release of the data package fs-people on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-people` (kind data, built from scaffold.toml).
+# Release of the data package fs-contacts on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-contacts` (kind data, built from scaffold.toml).
 # No binary, no Cargo package: the program is data (forms/) plus the module named in scaffold.toml, which installs the command.
 name: release
 on:
@@ -14,7 +14,7 @@ jobs:
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@69cdaed43570219cc5568b658d736b3ccc0ce3e8
     with:
       kind: data
-      name: fs-people
+      name: fs-contacts
       binaries: ""
       macos: false
       windows-targets: "x86_64"

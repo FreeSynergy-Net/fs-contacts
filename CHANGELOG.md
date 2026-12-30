@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### English
+- Renamed on the user's decision (QUESTION 20): the program is `contacts` (repo fs-contacts, package fs-contacts, start command `fs-contacts`, frontend `contacts-list`, desktop id net.freesynergy.Contacts); no old name is kept. Written with AI help (Claude Sonnet 5.5).
 - The program is a data package of the schema 2 shape over the RELEASED module `person` 0.9.1 (contract person 0.0.5): `scaffold.toml`, one forms description `forms/people-list.toml` (list and one person; menu: this is me, new contact, change, delete), texts en and de, generated packaging files. Removed: `program.toml` (format fs-program/1), the older forms file. The window has only been checked by `fs-blueprint check`, not run. Written with AI help (Claude Sonnet 5.5).
 
 ## 0.0.20

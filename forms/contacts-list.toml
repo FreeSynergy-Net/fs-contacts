@@ -1,13 +1,13 @@
-# forms description of the frontend "people-list": the people of the module person as a list and one person.
+# forms description of the frontend "contacts-list": the people of the module person as a list and one person.
 # IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
 # Source = module person 0.9.1 (contract person 0.0.5, generated catalog/commands.json of the tag). Forms (served by the module): rows@1.1.0 (type Profile: label, state, organizations, titles, emails, phones), single-record@1.3.0 (type Profile; scope = the chosen person, the host word {selected-list}).
 # Commands are the keys of its command set: me.create (the first person, human only), person.profile.create, person.update, person.delete (human only, asks first).
 schema = 4
 kind = "frontend"
-id = "people-list"
-extends = "net.freesynergy.People"
+id = "contacts-list"
+extends = "net.freesynergy.Contacts"
 exec = "fs-forms-run"
-title = "people-list-title"
+title = "contacts-list-title"
 style = "default"
 
 [[requires]]
@@ -36,7 +36,7 @@ kind = "standard-program"
 [[menu]]
 elem = "menu:1"
 kind = "menu"
-label = "menu-people"
+label = "menu-contacts"
 
 [[menu.entries]]
 elem = "menu:1.0"
@@ -85,7 +85,7 @@ elem = "block:list/side"
 at = "side"
 block = "list"
 source = 1
-title = "tab-people"
+title = "tab-contacts"
 
 [[page.place.bind]]
 elem = "binding:list/side/title/0"
@@ -119,8 +119,8 @@ title = "tab-person"
 elem = "block:list/empty"
 at = "empty"
 block = "empty-state"
-title = "people-empty-title"
-text = "people-empty-text"
+title = "contacts-empty-title"
+text = "contacts-empty-text"
 
 [[view]]
 elem = "view:list"
