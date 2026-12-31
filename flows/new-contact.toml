@@ -1,0 +1,12 @@
+# The flow "new contact" of the program contacts (short TOML form of the workflow module, data profile).
+# The window starts the action "new contact" (menu entry menu-new-contact, key ctrl+n); the workflow host runs the one module word below with the values the window collected; the new record then shows in the list through the module's changes feed.
+# Only a word that exists: `person.profile.create` of the module person makes the profile and the Person anchor it describes (not `me.create`, which is the person's own first record and human only).
+# No actor, no gate, no kind in a data file: the namespace `fs` derives them.
+
+[workflow]
+name = "contacts-new-contact"
+profile = "data"
+
+[[step]]
+id = "create"
+call = "person.profile.create:0.0.5@fs"

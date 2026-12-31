@@ -1,0 +1,11 @@
+# The flow "change field" of the program contacts (short TOML form of the workflow module, data profile).
+# The window starts the action "change" on the selected contact (menu entry menu-change); the workflow host runs the one module word below with the chosen record and the new field values.
+# Only a word that exists: `person.update` of the module person. No actor, no gate, no kind in a data file: the namespace `fs` derives them.
+
+[workflow]
+name = "contacts-change-field"
+profile = "data"
+
+[[step]]
+id = "update"
+call = "person.update:0.0.5@fs"
