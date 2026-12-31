@@ -1,5 +1,5 @@
-# Release of the data package fs-contacts on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-contacts` (kind data, built from scaffold.toml).
-# No binary, no Cargo package: the program is data (forms/) plus the module named in scaffold.toml, which installs the command.
+# Release of the data package fs-contacts on a version tag (fs-release caller, pinned): ONE noarch RPM `fs-contacts` (kind data); STALE: it was built from scaffold.toml, which is gone: replaced when `fs-ci package` exists (CHECKLIST).
+# No binary, no Cargo package: the program is data (forms/) plus the module named in program.toml, which installs the command.
 name: release
 on:
   push: { tags: ["v*"] }
