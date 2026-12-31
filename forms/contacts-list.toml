@@ -1,12 +1,10 @@
 # forms description of the frontend "contacts-list": the people of the module person as a list and one person.
-# IMPORT FORM ONLY (ADR 0096 point 6), Format 4. Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
-# Source = module person 0.9.1 (contract person 0.0.5, generated catalog/commands.json of the tag). Forms (served by the module): rows@1.1.0 (type Profile: label, state, organizations, titles, emails, phones), single-record@1.3.0 (type Profile; scope = the chosen person, the host word {selected-list}).
+# Frontend file (header fsf/1, read by fs-format-fsf). Data only; names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# Source = module person 0.9.1 (contract person 0.0.5; the sheet of the module names the kinds and words). Forms served by the module: rows@1.1.0 (type Profile: label, state, organizations, titles, emails, phones), single-record@1.3.0 (type Profile; scope = the chosen person, the host word {selected-list}). Module rename to people follows in its own wave.
 # Commands are the keys of its command set: me.create (the first person, human only), person.profile.create, person.update, person.delete (human only, asks first).
-schema = 4
-kind = "frontend"
-id = "contacts-list"
+format = "fsf/1"
+name = "contacts-list"
 extends = "net.freesynergy.Contacts"
-exec = "fs-forms-run"
 title = "contacts-list-title"
 style = "default"
 
