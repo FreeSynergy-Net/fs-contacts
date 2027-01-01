@@ -1,6 +1,6 @@
 # Test shoot: KDE contacts program (KAddressBook) as the reference of the contacts frontend
 
-What this is: the user photographs KAddressBook (all menus, views, dialogs, states); the pictures then fill the three parts below. Until they come, each part says what we already know and what the pictures must answer. The program stays zero own code (CLAUDE.md section 4): everything below is descriptions, objects and cards for the owners named in each part. Pictures stay local in `.scratch`, never in a repo (foreign images). The shoot is a reference for ideas, UX and UI only; nothing of KAddressBook is copied.
+What this is: the user photographs KAddressBook (all menus, views, dialogs, states); the pictures then fill the three parts below. Until they come, each part says what we already know and what the pictures must answer. The program stays zero own code (CLAUDE.md section 4): everything below is descriptions, objects and cards for the owners named in each part. The pictures stay local, never in a repository (foreign images). The shoot is a reference for ideas, UX and UI only; nothing of KAddressBook is copied.
 
 ## Part 1. FRONTEND (list, one contact, modes, toolbar, search, groups, context menu)
 
@@ -16,14 +16,14 @@ The pictures must answer (one picture list row each):
 7. Context menu: the rows on a list entry and on a value (copy, send, open, delete), which are disabled and how that is said.
 8. Second view of the same records (cards grid): existing card of 28.12.; the view is not a frontend of its own.
 
-Cards out of this part (owners in brackets, filled when the pictures show the need):
-1. [ ] the forms words the compositor still lacks for: index letter bar, avatar-or-initial in a row, a typed repeating value row with a label (word for "field group with a kind label"), an action button on a value (C11, compositor words).
-2. [ ] the engine drawers for the above and for the toolbar with icon buttons and the side panel of groups (C14, engine lane).
+Cards out of this part (owning repository in brackets, filled when the pictures show the need):
+1. [ ] the forms words the compositor still lacks for: index letter bar, avatar-or-initial in a row, a typed repeating value row with a label (word for "field group with a kind label"), an action button on a value (fs-core-compositor).
+2. [ ] the engine drawers for the above and for the toolbar with icon buttons and the side panel of groups (the fs-engine-* crates).
 3. [ ] the command names the menu lacks today: search, group create, add to group, import, export (module people owns the words; the program only names them).
 
 ## Part 2. DATA (what a contact stores, as objects)
 
-Known: one contact = one Profile object of the module people (a card, JSContact RFC 9553 model in `fs-lib-jscontact`, JSON only at import and export), `describes` links the Profile to the anchor Person ("me" or a contact that is a person of this installation), a written-down contact describes no actor, the envelope carries the sensitive mark. Value kinds that already exist as object crates: `fs-object-email-address`, `fs-object-phone-number`, `fs-object-date` and `fs-object-date-time` (birthday, anniversary), `fs-object-place` and `fs-object-geo-point` (address position), `fs-object-language-tag`, `fs-object-media-type`, `fs-object-raster` with the PNG and later JPEG XL packages (photo, JPEG XL is the image standard), `fs-object-text` (notes). Import and export formats: `fs-format-jscontact` (idea stage, main) and `fs-format-vcard` (first head, waits for the index).
+Known: one contact = one Profile object of the module people (a card, JSContact RFC 9553 model in `fs-lib-jscontact`, JSON only at import and export), `describes` links the Profile to the anchor Person ("me" or a contact that is a person of this installation), a written-down contact describes no actor, the envelope carries the sensitive mark. Value kind crates: `fs-object-email-address` and `fs-object-phone-number` (first heads, not on main yet), `fs-object-date` and `fs-object-date-time` (birthday, anniversary), `fs-object-place` and `fs-object-geo-point` (address position), `fs-object-language-tag`, `fs-object-media-type`, `fs-object-raster` (on main) with the PNG and later JPEG XL packages (photo, JPEG XL is the image standard), `fs-object-text` (notes). Import and export formats: `fs-format-jscontact` (its main holds the idea only) and `fs-format-vcard` (first head, waits for the index).
 
 Fields to confirm or add from the pictures (each field = an object value, not a string; repeating values are owned parts with a kind label):
 1. Names: given, family, additional, prefix, suffix, nickname, display name, phonetic name, file-as.
@@ -34,9 +34,9 @@ Fields to confirm or add from the pictures (each field = an object value, not a 
 6. Fields KAddressBook has that we do not: to read from the pictures (blog, profession, gender, spouse, custom fields, key/signature).
 
 Cards out of this part: 
-1. [ ] a field table mapping every KAddressBook field to a JSContact property and to a value kind (an object crate exists, or a card for a missing kind: relation, postal address as its own kind or as a structured text) (module people owner, with A2).
-2. [ ] which of these fields the sheet of the people module already lists in `tests/data/people-kind-rows.toml`; the missing ones are rows there (module people, wave 0.10.0).
-3. [ ] the sample set: a richer `samples.toml` (five people with several mails, phones, a birthday, a group) so that the test shoot of our window has the same kind of data as the KAddressBook pictures (module people, samples are the module's, none in the program).
+1. [ ] a field table mapping every KAddressBook field to a JSContact property and to a value kind (an object crate exists, or a card for a missing kind: relation, postal address as its own kind or as a structured text) (fs-module-people).
+2. [ ] which of these fields the people module already holds (the kind tests of `fs-person-service` and the card model of `fs-person`); the missing ones become rows of a case table of the kinds, which does not exist on main yet and is created in the conversion wave 0.10.0 (fs-module-people).
+3. [ ] the sample set: a richer sample set (today `crates/fs-person/src/sample_data.rs` of the people module; five people with several mails, phones, a birthday, a group) so that the test shoot of our window has the same kind of data as the KAddressBook pictures (fs-module-people, samples are the module's, none in the program).
 
 ## Part 3. SET-UP AND SETTINGS (program settings, first run, import)
 
@@ -55,6 +55,6 @@ Cards out of this part:
 4. [ ] sync sources CardDAV and LDAP: connection packages of the connection family, named by the module (later).
 
 ## How the pictures are used
-1. The user runs the photo session; the pictures land in `.scratch` (local only).
+1. The user runs the photo session; the pictures stay local (never in a repository).
 2. One helper reads them and fills the three picture lists above (numbers 1 to 8, the field table, the setting list).
 3. The cards above are then split per owner with real content; this file is deleted when the cards are in the CHECKLISTs of their repositories.
