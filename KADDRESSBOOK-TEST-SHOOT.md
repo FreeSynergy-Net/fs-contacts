@@ -33,6 +33,30 @@ Fields to confirm or add from the pictures (each field = an object value, not a 
 5. Notes (text object), categories (free tags) and group membership, links to other contacts (relation: partner, manager, assistant), link to the group objects of the module groups, link to the me object.
 6. Fields KAddressBook has that we do not: to read from the pictures (blog, profession, gender, spouse, custom fields, key/signature).
 
+### Field table, first draft (from the vCard model KAddressBook works on, NOT yet from pictures: the pictures confirm or correct every row)
+
+Column 1 = the field as a contact program of this kind shows it; column 2 = the JSContact (RFC 9553) property of the card model the people module stores; column 3 = the value kind (an object crate, or the note "card" = a value of the card model itself).
+
+1. Name parts (prefix, given, additional, family, suffix) -> `name.components` (title, given, given2, surname, generation), `name.full`, `name.isOrdered` -> card.
+2. Nickname -> `nicknames` -> `fs-object-text`.
+3. E-mail addresses with a type (home, work) and a preferred mark -> `emails` (contexts, pref) -> `fs-object-email-address`.
+4. Phone numbers with types (home, work, mobile, fax, pager, video) -> `phones` (features, contexts, pref) -> `fs-object-phone-number`.
+5. Postal addresses with types (home, work, postal, parcel) -> `addresses` (components: number, street, locality, region, postcode, country; contexts; pref; `coordinates`) -> card, with `fs-object-place` for the coordinates.
+6. Birthday, anniversary -> `anniversaries` (kind birth, wedding; a date without year allowed) -> `fs-object-date`.
+7. Organisation, unit, job title, role -> `organizations` (name, sortAs, units) and `titles` (kind title, role) -> `fs-object-text`.
+8. Photo, logo, sound -> `media` (kind photo, logo, sound; `mediaType`) -> `fs-object-raster` for the picture (JPEG XL is the image standard), `fs-object-media-type`.
+9. Web address, blog, messenger (IM) address -> `links` and `onlineServices` (service, user) -> card.
+10. Notes -> `notes` (note, created, author) -> `fs-object-text`.
+11. Categories, tags -> `keywords` and `categories` -> `fs-object-text`.
+12. Spouse, manager, assistant, relation to another contact -> `relatedTo` (relation keys) -> the link to the other Profile object (an object reference, never a copied name).
+13. Preferred language, time zone -> `preferredLanguages`, `localizations` -> `fs-object-language-tag`, `fs-object-time-zone`.
+14. Public key, signature key -> `cryptoKeys` -> `fs-object-public-key`.
+15. Group and distribution list (a card of kind `group` with `members`) -> JSContact `kind = group` and `members` -> a link to the group objects of the module groups (no second list of members in the contact).
+16. Unique id, revision, created, updated -> `uid`, `updated`, `created` -> the object envelope (id, revision, times), never typed by the person; a foreign UID of an import is kept only as a lookup hint and never merges a contact without the person's confirmation.
+17. Free custom fields (KAddressBook allows them) -> `personalInfo` and `vendorProperties` -> open question: a typed object per custom field or a text field; the pictures show how often they are used; until then a custom field is imported as a note line, never dropped silently.
+
+Rules for every row: the value is an object of its kind (not a string that is parsed later); a repeating value keeps its type label and preferred mark; a sensitive field follows the sensitive mark of the Profile (a contact is where a person is, ADR 0029); what the model cannot hold is refused at import with a named reason, never lost.
+
 Cards out of this part: 
 1. [ ] a field table mapping every KAddressBook field to a JSContact property and to a value kind (an object crate exists, or a card for a missing kind: relation, postal address as its own kind or as a structured text) (fs-module-people).
 2. [ ] which of these fields the people module already holds (the kind tests of `fs-person-service` and the card model of `fs-person`); the missing ones become rows of a case table of the kinds, which does not exist on main yet and is created in the conversion wave 0.10.0 (fs-module-people).
