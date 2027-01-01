@@ -42,18 +42,18 @@ Column 1 = the field as a contact program of this kind shows it; column 2 = the 
 3. E-mail addresses with a type (home, work) and a preferred mark -> `emails` (contexts, pref) -> `fs-object-email-address`.
 4. Phone numbers with types (home, work, mobile, fax, pager, video) -> `phones` (features, contexts, pref) -> `fs-object-phone-number`.
 5. Postal addresses with types (home, work, postal, parcel) -> `addresses` (components: number, street, locality, region, postcode, country; contexts; pref; `coordinates`) -> card, with `fs-object-place` for the coordinates.
-6. Birthday, anniversary -> `anniversaries` (kind birth, wedding; a date without year allowed) -> `fs-object-date`.
+6. Birthday, anniversary -> `anniversaries` (kind birth, death, wedding; a date without year allowed) -> `fs-object-date`.
 7. Organisation, unit, job title, role -> `organizations` (name, sortAs, units) and `titles` (kind title, role) -> `fs-object-text`.
 8. Photo, logo, sound -> `media` (kind photo, logo, sound; `mediaType`) -> `fs-object-raster` for the picture (JPEG XL is the image standard), `fs-object-media-type`.
 9. Web address, blog, messenger (IM) address -> `links` and `onlineServices` (service, user) -> card.
 10. Notes -> `notes` (note, created, author) -> `fs-object-text`.
 11. Categories, tags -> `keywords` and `categories` -> `fs-object-text`.
 12. Spouse, manager, assistant, relation to another contact -> `relatedTo` (relation keys) -> the link to the other Profile object (an object reference, never a copied name).
-13. Preferred language, time zone -> `preferredLanguages`, `localizations` -> `fs-object-language-tag`, `fs-object-time-zone`.
-14. Public key, signature key -> `cryptoKeys` -> `fs-object-public-key`.
+13. Preferred language, time zone -> `preferredLanguages` and `addresses[].timeZone` (the time zone belongs to an address; `localizations` holds localized values of other properties, not a time zone) -> `fs-object-language-tag`, `fs-object-time-zone`.
+14. Public key, signature key -> `cryptoKeys` -> `fs-object-public-key` (first head, not on main yet).
 15. Group and distribution list (a card of kind `group` with `members`) -> JSContact `kind = group` and `members` -> a link to the group objects of the module groups (no second list of members in the contact).
 16. Unique id, revision, created, updated -> `uid`, `updated`, `created` -> the object envelope (id, revision, times), never typed by the person; a foreign UID of an import is kept only as a lookup hint and never merges a contact without the person's confirmation.
-17. Free custom fields (KAddressBook allows them) -> `personalInfo` and `vendorProperties` -> open question: a typed object per custom field or a text field; the pictures show how often they are used; until then a custom field is imported as a note line, never dropped silently.
+17. Free custom fields (KAddressBook allows them) -> vendor-prefixed extension properties of the card (RFC 9553 allows them) -> open question: a typed object per custom field or a text field; the pictures show how often they are used; until then a custom field is imported as a note line, never dropped silently. `personalInfo` is a different thing (hobbies, interests, expertise): it gets its own row when the pictures show such fields.
 
 Rules for every row: the value is an object of its kind (not a string that is parsed later); a repeating value keeps its type label and preferred mark; a sensitive field follows the sensitive mark of the Profile (a contact is where a person is, ADR 0029); what the model cannot hold is refused at import with a named reason, never lost.
 
